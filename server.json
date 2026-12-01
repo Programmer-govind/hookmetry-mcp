@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.programmer-govind/hookmetry",
+  "name": "io.github.Programmer-govind/hookmetry",
   "title": "Hookmetry",
   "description": "Read-only webhook diagnostics and local regression tests for Razorpay, n8n, and Stripe.",
   "version": "0.1.0",
