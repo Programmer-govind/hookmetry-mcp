@@ -2,6 +2,8 @@
 
 Capture a test webhook without an account. Investigate recorded n8n execution failures and Stripe or Razorpay signature checks from an MCP-enabled editor.
 
+**n8n quickstart** — Try the no-account demo, diagnose a recorded workflow failure, and save it as a test. [GitHub quickstart](./N8N-QUICKSTART.md) · [Hookmetry walkthrough](https://hookmetry.com/docs/n8n-debugging)
+
 ## Install and verify
 
 Use the [editor setup guide](https://hookmetry.com/docs/mcp) for VS Code, Cursor, and Claude. The stdio launcher requires Node.js 22.18 or newer.
@@ -11,8 +13,6 @@ npx --yes --package=https://hookmetry.com/downloads/hookmetry-mcp-0.1.2.tgz hook
 ```
 
 In your editor chat, ask **Use Hookmetry's diagnose_failure tool with ID demo-razorpay. Which check failed? Include the source link.** Look for a Hookmetry tool call and a failed **Signature Comparison** check. This uses a labeled synthetic fixture.
-
-Follow the [n8n sandbox walkthrough](./N8N-QUICKSTART.md) to diagnose a recorded failure and save it as a test.
 
 ## Try your own test webhook
 
