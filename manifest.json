@@ -2,8 +2,8 @@
     "manifest_version":  "0.3",
     "name":  "hookmetry",
     "display_name":  "Hookmetry",
-    "version":  "0.1.1",
-    "description":  "Capture test webhooks without signup, diagnose failures, and generate local regression tests.",
+    "version":  "0.1.2",
+    "description":  "Capture test webhooks without signup and diagnose recorded n8n, Razorpay, and Stripe failures.",
     "author":  {
                    "name":  "Hookmetry",
                    "url":  "https://hookmetry.com"
@@ -44,7 +44,7 @@
                   },
                   {
                       "name":  "diagnose_failure",
-                      "description":  "Read evidence and a Hookmetry source link."
+                      "description":  "Read scoped failure evidence, reported n8n execution details, and a Hookmetry source link."
                   },
                   {
                       "name":  "export_regression_test",

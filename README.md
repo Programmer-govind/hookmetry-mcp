@@ -1,10 +1,39 @@
 # Hookmetry MCP
 
-Capture a test webhook in your editor without signup. Diagnose Razorpay, n8n, and Stripe failures and generate a regression test locally.
+Capture a test webhook without an account. Investigate recorded n8n execution failures and Stripe or Razorpay signature checks from an MCP-enabled editor.
 
-- [Setup and verification guide](https://hookmetry.com/docs/mcp)
-- [Claude Desktop bundle](https://github.com/Programmer-govind/hookmetry-mcp/releases/download/v0.1.1/hookmetry.mcpb)
+## Install and verify
 
-In Claude Desktop, open Settings, Extensions, Advanced settings, Install Extension, then select the bundle. Leave the endpoint credential empty for temporary test capture and synthetic examples. For persistent captures, use **MCP access** on a test endpoint in Hookmetry to issue a read-only, revocable credential.
+Use the [editor setup guide](https://hookmetry.com/docs/mcp) for VS Code, Cursor, and Claude. The stdio launcher requires Node.js 22.18 or newer.
 
-This repository contains the public distribution metadata and release assets. The bundle vendors its runtime dependencies and contains only the MCP client code and synthetic examples.
+```sh
+npx --yes --package=https://hookmetry.com/downloads/hookmetry-mcp-0.1.2.tgz hookmetry-mcp --demo
+```
+
+In your editor chat, ask **Use Hookmetry's diagnose_failure tool with ID demo-razorpay. Which check failed? Include the source link.** Look for a Hookmetry tool call and a failed **Signature Comparison** check. This uses a labeled synthetic fixture.
+
+## Try your own test webhook
+
+1. Ask your editor to use Hookmetry to create a temporary test endpoint. Keep the URL private.
+2. Send a sandbox webhook to the URL.
+3. Ask Hookmetry to list recent test requests. It reports receipt time, size, declared body type, and any recognized signature header families. The temporary capture does not validate signatures or report what happened in another application.
+
+For recorded failures, open **MCP access** on a persistent Hookmetry endpoint and issue a credential. Store it as `HOOKMETRY_MCP_TOKEN` in your editor's user settings or secret store, and remove `--demo`. The credential is read-only, scoped to one endpoint, revocable, and expires in 24 hours.
+
+## Tools and data access
+
+| Tool | What it returns |
+| --- | --- |
+| `list_failures` | Recent recorded failure summaries, or synthetic examples in demo mode |
+| `diagnose_failure` | Recorded evidence and a source link. For an n8n report this can include the workflow ID, execution ID, and last node reported by n8n |
+| `export_regression_test` | A Node.js test using a synthetic fixture |
+| `create_test_endpoint` | A private, temporary Hookmetry capture URL and its expiration |
+| `list_recent_test_requests` | A metadata summary of requests received in the active temporary session |
+
+The launcher runs on your machine over stdio. The synthetic demo runs locally after installation. Temporary capture and recorded diagnostics contact `https://api.hookmetry.com`. The temporary tester stores the test webhook until it expires. MCP returns summaries to the editor and omits raw payloads, header values, endpoint credentials, and n8n error stacks. Hookmetry counts temporary MCP sessions, sessions that receive a first request, and total received requests as aggregate usage. The launcher does not send an analytics event on startup or when running the synthetic demo.
+
+## Verify the download
+
+Review the [release source](https://github.com/Programmer-govind/hookmetry-mcp/tree/v0.1.2) and compare the site's tarball against its [SHA-256 checksum](https://hookmetry.com/downloads/hookmetry-mcp-0.1.2.tgz.sha256). The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Programmer-govind%2Fhookmetry/versions/0.1.2) links to the Claude Desktop bundle and its checksum.
+
+[Hookmetry support](https://hookmetry.com/docs/support) · [Report a launcher issue](https://github.com/Programmer-govind/hookmetry-mcp/issues)

@@ -2,8 +2,8 @@
     "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
     "name":  "io.github.Programmer-govind/hookmetry",
     "title":  "Hookmetry",
-    "description":  "Capture test webhooks without signup and diagnose Razorpay, n8n, and Stripe failures.",
-    "version":  "0.1.1",
+    "description":  "Capture test webhooks and diagnose recorded n8n, Razorpay, and Stripe failures from your editor.",
+    "version":  "0.1.2",
     "websiteUrl":  "https://hookmetry.com/docs/mcp",
     "repository":  {
                        "url":  "https://github.com/Programmer-govind/hookmetry-mcp",
@@ -12,8 +12,8 @@
     "packages":  [
                      {
                          "registryType":  "mcpb",
-                         "identifier":  "https://github.com/Programmer-govind/hookmetry-mcp/releases/download/v0.1.1/hookmetry.mcpb",
-                         "fileSha256":  "9ea277aa8503bf0074d2a57797170595b1367fac59f5251b271d0f86a8bc595e",
+                         "identifier":  "https://github.com/Programmer-govind/hookmetry-mcp/releases/download/v0.1.2/hookmetry.mcpb",
+                         "fileSha256":  "c0c3342d3aa967b17992431c41fe2a7db62fbccfa690fd85731886e4793d9543",
                          "transport":  {
                                            "type":  "stdio"
                                        }

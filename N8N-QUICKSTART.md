@@ -1,0 +1,35 @@
+# Diagnose an n8n workflow failure in VS Code
+
+Use a sandbox n8n instance and a persistent Hookmetry test endpoint. You will need a Hookmetry account to read recorded failures. Keep the capture URL and read-only MCP credential in your own setup.
+
+## Create the sandbox failure
+
+1. In n8n, create an error workflow with an **Error Trigger** and an **HTTP Request** node. Set the request to POST to your persistent Hookmetry capture URL. Add the header `X-Hookmetry-Source: n8n` and send the JSON body below.
+2. In a second workflow, connect a **Webhook** trigger to a **Stop And Error** node named **Stop And Error**. Set a fixed error message such as `Hookmetry sandbox failure`. In workflow settings, select your error workflow and enable saving failed production executions.
+3. Publish the webhook workflow and call its **Production URL** with a test POST. The error workflow runs when the live trigger fails. Open **Executions** in n8n and note the workflow ID, failed execution ID, and final node.
+
+```javascript
+{{ ({
+  type: 'n8n.execution.failed',
+  workflow: { id: $json.workflow.id },
+  execution: {
+    id: $json.execution?.id,
+    lastNodeExecuted: $json.execution?.lastNodeExecuted
+  },
+  error: { message: $json.execution?.error?.name ?? 'Workflow failed' }
+}) }}
+```
+
+## Inspect and save the capture
+
+1. Open your test endpoint in Hookmetry. Confirm the failure appears and open **MCP access** to issue a read-only credential. Set `HOOKMETRY_MCP_TOKEN` in your editor's user configuration, remove `--demo`, and restart the server.
+2. In Agent chat, ask **Use Hookmetry to list the latest failure, diagnose it, and cite the recorded n8n workflow ID, execution ID, and last node.** Expand the tool call and compare its values with n8n. If an ID is missing, check that failed executions are saved. Trigger-level failures can arrive without an execution ID.
+3. Open the capture link from the diagnosis, choose **Save as test**, review the JSON fixture, set the expected status for your local error-report receiver, and download `webhook-regression.test.cjs`.
+4. Run the test against a local receiver for the error report. The test exercises the receiver's response to the report fixture. Use the live n8n sandbox to reproduce the upstream workflow execution.
+
+```powershell
+$env:HOOKMETRY_TEST_URL = 'http://127.0.0.1:3000/n8n-reports'
+node --test .\webhook-regression.test.cjs
+```
+
+[Hookmetry editor setup](https://hookmetry.com/docs/mcp) · [n8n error workflows](https://docs.n8n.io/flow-logic/error-handling/)
