@@ -12,6 +12,8 @@ npx --yes --package=https://hookmetry.com/downloads/hookmetry-mcp-0.1.2.tgz hook
 
 In your editor chat, ask **Use Hookmetry's diagnose_failure tool with ID demo-razorpay. Which check failed? Include the source link.** Look for a Hookmetry tool call and a failed **Signature Comparison** check. This uses a labeled synthetic fixture.
 
+Follow the [n8n sandbox walkthrough](./N8N-QUICKSTART.md) to diagnose a recorded failure and save it as a test.
+
 ## Try your own test webhook
 
 1. Ask your editor to use Hookmetry to create a temporary test endpoint. Keep the URL private.
