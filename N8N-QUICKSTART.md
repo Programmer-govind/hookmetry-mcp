@@ -4,7 +4,7 @@ Use a sandbox n8n instance and a persistent Hookmetry test endpoint. You will ne
 
 ## Create the sandbox failure
 
-1. In n8n, create an error workflow with an **Error Trigger** and an **HTTP Request** node. Set the request to POST to your persistent Hookmetry capture URL. Add the header `X-Hookmetry-Source: n8n` and send the JSON body below.
+1. In n8n, create an error workflow with an **Error Trigger** and an **HTTP Request** node. Set the request to POST to your persistent Hookmetry capture URL. Add the header `X-Hookmetry-Source: n8n` and send the JSON body below. Save and publish the error workflow before running the main workflow.
 2. In a second workflow, connect a **Webhook** trigger to a **Stop And Error** node named **Stop And Error**. Set a fixed error message such as `Hookmetry sandbox failure`. In workflow settings, select your error workflow and enable saving failed production executions.
 3. Publish the webhook workflow and call its **Production URL** with a test POST. The error workflow runs when the live trigger fails. Open **Executions** in n8n and note the workflow ID, failed execution ID, and final node.
 
