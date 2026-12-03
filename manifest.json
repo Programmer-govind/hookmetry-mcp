@@ -1,67 +1,67 @@
 {
-    "manifest_version":  "0.3",
-    "name":  "hookmetry",
-    "display_name":  "Hookmetry",
-    "version":  "0.1.2",
-    "description":  "Capture test webhooks without signup and diagnose recorded n8n, Razorpay, and Stripe failures.",
-    "author":  {
-                   "name":  "Hookmetry",
-                   "url":  "https://hookmetry.com"
-               },
-    "homepage":  "https://hookmetry.com",
-    "documentation":  "https://hookmetry.com/docs/mcp",
-    "repository":  {
-                       "type":  "git",
-                       "url":  "https://github.com/Programmer-govind/hookmetry-mcp.git"
-                   },
-    "server":  {
-                   "type":  "node",
-                   "entry_point":  "server/start.mjs",
-                   "mcp_config":  {
-                                      "command":  "node",
-                                      "args":  [
-                                                   "${__dirname}/server/start.mjs"
-                                               ],
-                                      "env":  {
-                                                  "HOOKMETRY_MCP_TOKEN":  "${user_config.endpoint_token}"
-                                              }
-                                  }
-               },
-    "user_config":  {
-                        "endpoint_token":  {
-                                               "type":  "string",
-                                               "title":  "Hookmetry endpoint credential",
-                                               "description":  "Optional. Leave empty for temporary test capture and synthetic examples.",
-                                               "required":  false,
-                                               "sensitive":  true,
-                                               "default":  ""
-                                           }
-                    },
-    "tools":  [
-                  {
-                      "name":  "list_failures",
-                      "description":  "List recent failures in the selected endpoint or demo."
-                  },
-                  {
-                      "name":  "diagnose_failure",
-                      "description":  "Read scoped failure evidence, reported n8n execution details, and a Hookmetry source link."
-                  },
-                  {
-                      "name":  "export_regression_test",
-                      "description":  "Generate a synthetic local regression test."
-                  },
-                  {
-                      "name":  "create_test_endpoint",
-                      "description":  "Create a temporary HTTPS capture URL for a test webhook."
-                  },
-                  {
-                      "name":  "list_recent_test_requests",
-                      "description":  "Confirm receipt of a real webhook at the temporary capture URL."
-                  }
-              ],
-    "compatibility":  {
-                          "runtimes":  {
-                                           "node":  "\u003e=20.0.0"
-                                       }
-                      }
+  "manifest_version": "0.3",
+  "name": "hookmetry",
+  "display_name": "Hookmetry",
+  "version": "0.1.3",
+  "description": "Capture test webhooks without signup and diagnose recorded n8n, Razorpay, and Stripe failures.",
+  "author": {
+    "name": "Hookmetry",
+    "url": "https://hookmetry.com"
+  },
+  "homepage": "https://hookmetry.com",
+  "documentation": "https://hookmetry.com/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Programmer-govind/hookmetry-mcp.git"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/start.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/start.mjs"
+      ],
+      "env": {
+        "HOOKMETRY_MCP_TOKEN": "${user_config.endpoint_token}"
+      }
+    }
+  },
+  "user_config": {
+    "endpoint_token": {
+      "type": "string",
+      "title": "Hookmetry endpoint credential",
+      "description": "Optional. Leave empty for temporary test capture and synthetic examples.",
+      "required": false,
+      "sensitive": true,
+      "default": ""
+    }
+  },
+  "tools": [
+    {
+      "name": "list_failures",
+      "description": "List recent failures in the selected endpoint or demo."
+    },
+    {
+      "name": "diagnose_failure",
+      "description": "Read scoped failure evidence, reported n8n execution details, and a Hookmetry source link."
+    },
+    {
+      "name": "export_regression_test",
+      "description": "Generate a synthetic local regression test."
+    },
+    {
+      "name": "create_test_endpoint",
+      "description": "Create a temporary HTTPS capture URL for a test webhook."
+    },
+    {
+      "name": "list_recent_test_requests",
+      "description": "Confirm receipt of a real webhook at the temporary capture URL."
+    }
+  ],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
 }

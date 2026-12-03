@@ -40,7 +40,7 @@ function withErrors(run) {
   };
 }
 
-const server = new McpServer({ name: 'hookmetry', version: '0.1.2' }, {
+const server = new McpServer({ name: 'hookmetry', version: '0.1.3' }, {
   instructions: [
     'When a developer asks why a Stripe or Razorpay webhook failed or why an n8n webhook-triggered workflow failed,',
     'use list_failures when no capture ID was supplied and diagnose_failure before explaining the evidence.',
