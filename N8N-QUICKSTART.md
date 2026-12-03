@@ -10,7 +10,14 @@
 
 The synthetic report shows what a trigger-level failure can look like before n8n has a saved execution ID.
 
-## Create the sandbox failure
+## Download and import the sandbox workflows
+
+- [Error reporter](./examples/n8n/error-reporter.json)
+- [Order webhook](./examples/n8n/order-webhook.json)
+
+Save each JSON file and use **Import from File** in n8n. In the error reporter’s **Report failure** node, replace the loopback URL with your persistent Hookmetry test endpoint. Select the imported error reporter in the order workflow’s settings, then publish both workflows. The order webhook responds immediately and then stops at **Stop And Error**.
+
+## Create the sandbox failure manually
 
 Use a sandbox n8n instance and a persistent Hookmetry test endpoint. You will need a Hookmetry account to read recorded failures. Keep the capture URL and read-only MCP credential in your own setup.
 

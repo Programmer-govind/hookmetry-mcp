@@ -1,0 +1,58 @@
+{
+  "name": "Hookmetry sandbox error reporter",
+  "active": false,
+  "settings": {},
+  "nodes": [
+    {
+      "id": "error",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "report",
+      "name": "Report failure",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/n8n-reports",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Hookmetry-Source",
+              "value": "n8n"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({\n  type: 'n8n.execution.failed',\n  workflow: { id: $json.workflow.id },\n  execution: {\n    id: $json.execution?.id,\n    lastNodeExecuted: $json.execution?.lastNodeExecuted\n  },\n  error: {\n    name: $json.execution?.error?.name ?? $json.trigger?.error?.name,\n    message: $json.execution?.error?.message ?? 'Workflow failed'\n  }\n}) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

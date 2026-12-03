@@ -1,0 +1,52 @@
+{
+  "name": "Hookmetry sandbox order webhook",
+  "active": false,
+  "settings": {
+    "saveDataErrorExecution": "all"
+  },
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "30698b5e-d37f-4e41-aab7-335560bd7220",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hookmetry-sandbox-order",
+        "options": {},
+        "responseMode": "onReceived"
+      }
+    },
+    {
+      "id": "stop",
+      "name": "Stop And Error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "errorMessage": "Hookmetry sandbox failure"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Stop And Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
