@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "hookmetry",
   "display_name": "Hookmetry",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Capture test webhooks without signup and diagnose recorded n8n, Razorpay, and Stripe failures.",
   "author": {
     "name": "Hookmetry",
@@ -63,5 +63,6 @@
     "runtimes": {
       "node": ">=20.0.0"
     }
-  }
+  },
+  "license": "MIT"
 }

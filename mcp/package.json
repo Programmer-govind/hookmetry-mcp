@@ -1,6 +1,6 @@
 {
   "name": "@hookmetry/mcp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Capture test webhooks in your editor and investigate recorded n8n, Razorpay, and Stripe failures.",
   "type": "module",
   "bin": {
@@ -48,5 +48,6 @@
   "publishConfig": {
     "access": "public"
   },
-  "mcpName": "io.github.Programmer-govind/hookmetry"
+  "mcpName": "io.github.Programmer-govind/hookmetry",
+  "license": "MIT"
 }
