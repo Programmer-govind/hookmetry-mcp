@@ -1,16 +1,16 @@
 # Hookmetry MCP
 
-Capture a test webhook without an account. Investigate recorded n8n execution failures and Stripe or Razorpay signature checks from an MCP-enabled editor.
+Capture a test webhook without an account. Diagnose n8n workflow failures and try a synthetic Standard Webhooks v1 signing failure from your editor.
 
 ## Install and verify
 
 Use the [editor setup guide](https://hookmetry.com/docs/mcp) for VS Code, Cursor, and Claude. The stdio launcher requires Node.js 22.18 or newer.
 
 ```sh
-npx --yes @hookmetry/mcp@0.1.4
+npx --yes https://github.com/Programmer-govind/hookmetry-mcp/releases/download/v0.1.5/hookmetry-mcp-0.1.5.tgz
 ```
 
-Open GitHub Copilot Chat in Agent mode and ask **Use Hookmetry's diagnose_failure tool with ID demo-razorpay. Which check failed? Include the source link.** Look for a Hookmetry tool call and a failed **Signature Comparison** check. This uses a labeled synthetic fixture. The marketplace launcher starts without a Hookmetry account or token. Try `demo-n8n` to inspect an example of a missing execution ID.
+Open GitHub Copilot Chat in Agent mode and ask **Use Hookmetry's diagnose_failure tool with ID demo-standard-webhooks. Which check failed? Include the source link.** Look for a Hookmetry tool call and a failed **Signature Comparison** check. This uses a labeled synthetic fixture. The marketplace launcher starts without a Hookmetry account or token. Try `demo-n8n` to inspect an example of a missing execution ID.
 
 ## Try your own test webhook
 
@@ -34,7 +34,7 @@ The launcher runs on your machine over stdio. The synthetic demo runs locally af
 
 ## Verify the download
 
-Review the [release source](https://github.com/Programmer-govind/hookmetry-mcp/tree/v0.1.4) and compare the release tarball against its [SHA-256 checksum](https://github.com/Programmer-govind/hookmetry-mcp/releases/download/v0.1.4/hookmetry-mcp-0.1.4.tgz.sha256). The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Programmer-govind%2Fhookmetry/versions/0.1.4) links to the Claude Desktop bundle and its checksum.
+Review the [release source](https://github.com/Programmer-govind/hookmetry-mcp/tree/v0.1.5) and compare the release tarball against its [SHA-256 checksum](https://github.com/Programmer-govind/hookmetry-mcp/releases/download/v0.1.5/hookmetry-mcp-0.1.5.tgz.sha256). The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Programmer-govind%2Fhookmetry/versions/0.1.4) links to the Claude Desktop bundle and its checksum.
 
 [Hookmetry support](https://hookmetry.com/docs/support) · [Report a launcher issue](https://github.com/Programmer-govind/hookmetry-mcp/issues)
 

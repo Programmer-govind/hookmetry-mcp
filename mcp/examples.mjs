@@ -2,6 +2,12 @@ import { sampleWebhookBody } from './generated/test-export.mjs';
 
 const base = 'https://hookmetry.com/docs/';
 export const examples = {
+  'demo-standard-webhooks': {
+    failure: { id: 'demo-standard-webhooks', provider: 'standard_webhooks', issue: 'signature_validation', errorCode: 'SIGNATURE_MISMATCH' },
+    steps: [{ name: 'Signature Comparison', status: 'fail' }],
+    explanation: 'In this synthetic v1 case, the sender signed the webhook ID, timestamp, and original JSON bytes. The receiver re-serialized the JSON before checking the signature, which changed the signed bytes.',
+    source: base + 'standard-webhooks',
+  },
   'demo-razorpay': {
     failure: { id: 'demo-razorpay', provider: 'razorpay', issue: 'signature_validation', errorCode: 'SIGNATURE_MISMATCH' },
     steps: [{ name: 'Signature Comparison', status: 'fail' }],

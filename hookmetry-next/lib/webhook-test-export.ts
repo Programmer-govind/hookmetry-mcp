@@ -1,4 +1,4 @@
-type WebhookSigning = 'none' | 'stripe' | 'razorpay';
+type WebhookSigning = 'none' | 'stripe' | 'razorpay' | 'standard-webhooks';
 
 type TestOptions = {
   body: string;
@@ -10,7 +10,7 @@ type TestOptions = {
 
 const runner = `
 const assert = require('node:assert/strict');
-const { createHmac } = require('node:crypto');
+const { createHmac, randomUUID } = require('node:crypto');
 const { test } = require('node:test');
 
 test('webhook handler meets the saved expectation', async () => {
@@ -38,6 +38,22 @@ test('webhook handler meets the saved expectation', async () => {
     const secret = process.env.HOOKMETRY_RAZORPAY_TEST_SECRET;
     assert.ok(secret, 'Set HOOKMETRY_RAZORPAY_TEST_SECRET to the signing secret configured on the test handler.');
     headers['x-razorpay-signature'] = createHmac('sha256', secret).update(fixture.body, 'utf8').digest('hex');
+  }
+
+  if (fixture.signing === 'standard-webhooks') {
+    const secret = process.env.HOOKMETRY_STANDARD_WEBHOOKS_TEST_SECRET;
+    assert.ok(secret?.startsWith('whsec_'), 'Set HOOKMETRY_STANDARD_WEBHOOKS_TEST_SECRET to the whsec_ secret configured on the local test handler.');
+    const encoded = secret.slice(6);
+    const key = Buffer.from(encoded, 'base64');
+    assert.ok(key.length && key.toString('base64') === encoded, 'Use a whsec_ secret with a valid base64 key.');
+    const id = 'msg_' + randomUUID();
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    const signature = createHmac('sha256', key)
+      .update(id + '.' + timestamp + '.' + fixture.body, 'utf8')
+      .digest('base64');
+    headers['webhook-id'] = id;
+    headers['webhook-timestamp'] = timestamp;
+    headers['webhook-signature'] = 'v1,' + signature;
   }
 
   const response = await fetch(url, {
@@ -76,8 +92,8 @@ export function sampleWebhookBody(signing: WebhookSigning) {
 }
 
 export function createWebhookTest(options: TestOptions) {
-  if (options.signing !== 'none' && options.signing !== 'stripe' && options.signing !== 'razorpay') {
-    throw new Error('Select unsigned JSON, Stripe, or Razorpay signing.');
+  if (!['none', 'stripe', 'razorpay', 'standard-webhooks'].includes(options.signing)) {
+    throw new Error('Select unsigned JSON, Stripe, Razorpay, or Standard Webhooks signing.');
   }
   if (new TextEncoder().encode(options.body).length > 256 * 1024) {
     throw new Error('Use a JSON fixture of 256 KB or less.');

@@ -1,7 +1,7 @@
 {
   "name": "@hookmetry/mcp",
-  "version": "0.1.4",
-  "description": "Capture test webhooks in your editor and investigate recorded n8n, Razorpay, and Stripe failures.",
+  "version": "0.1.5",
+  "description": "Debug n8n workflow failures and try signed Standard Webhooks v1 fixtures from your editor.",
   "type": "module",
   "bin": {
     "hookmetry-mcp": "./server.mjs"
@@ -29,6 +29,7 @@
     "mcp",
     "webhooks",
     "n8n",
+    "standard-webhooks",
     "razorpay",
     "stripe",
     "webhook-testing",

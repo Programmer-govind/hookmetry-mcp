@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const entry = fileURLToPath(new URL('../server.mjs', import.meta.url));
 
-test('MCP connects over stdio and returns real resource links for three clearly synthetic demos', async () => {
+test('MCP connects over stdio and returns real resource links for clearly synthetic demos', async () => {
   const client = new Client({ name: 'hookmetry-test', version: '1.0.0' });
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [entry], env: { HOOKMETRY_MCP_TOKEN: '' } }));
   try {
@@ -28,7 +28,7 @@ test('MCP connects over stdio and returns real resource links for three clearly 
 
     const list = await client.callTool({ name: 'list_failures', arguments: {} });
     const ids = list.structuredContent.failures.map(failure => failure.id);
-    assert.deepEqual(ids, ['demo-razorpay', 'demo-n8n', 'demo-stripe']);
+    assert.deepEqual(ids, ['demo-standard-webhooks', 'demo-razorpay', 'demo-n8n', 'demo-stripe']);
 
     for (const id of ids) {
       const diagnostic = await client.callTool({ name: 'diagnose_failure', arguments: { id } });
