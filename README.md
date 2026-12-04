@@ -1,7 +1,5 @@
 # Hookmetry MCP
 
-[![MCP Badge](https://lobehub.com/badge/mcp-full/programmer-govind-hookmetry-mcp?theme=light)](https://lobehub.com/mcp/programmer-govind-hookmetry-mcp)
-
 Capture a test webhook without an account. Diagnose n8n workflow failures and try a synthetic Standard Webhooks v1 signing failure from your editor.
 
 **n8n quickstart** — Try the no-account demo, diagnose a recorded workflow failure, and save it as a test. [GitHub quickstart](./N8N-QUICKSTART.md) · [Hookmetry walkthrough](https://hookmetry.com/docs/n8n-debugging)
