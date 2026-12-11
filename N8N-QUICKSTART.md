@@ -2,6 +2,8 @@
 
 [Read this walkthrough on Hookmetry.com](https://hookmetry.com/docs/n8n-debugging).
 
+Follow the original webhook through its HTTP response, reported execution, and destination check. [n8n webhook case study](./N8N-CASE-STUDY.md)
+
 ## Try the n8n demo without an account
 
 [Install Hookmetry in VS Code](https://hookmetry.com/docs/mcp), keep `--demo` enabled, and paste this into Copilot Chat in Agent mode.

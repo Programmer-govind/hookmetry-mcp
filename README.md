@@ -4,6 +4,8 @@ Capture a test webhook without an account. Diagnose n8n workflow failures and tr
 
 **n8n quickstart** — Try the no-account demo, diagnose a recorded workflow failure, and save it as a test. [GitHub quickstart](./N8N-QUICKSTART.md) · [Hookmetry walkthrough](https://hookmetry.com/docs/n8n-debugging)
 
+See the sandbox results for execution starts and destination records. [n8n webhook case study](./N8N-CASE-STUDY.md)
+
 ## Install and verify
 
 Use the [editor setup guide](https://hookmetry.com/docs/mcp) for VS Code, Cursor, and Claude. The stdio launcher requires Node.js 22.18 or newer.
