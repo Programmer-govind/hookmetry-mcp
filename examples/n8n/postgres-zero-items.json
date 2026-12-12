@@ -1,0 +1,126 @@
+{
+  "name": "Hookmetry sandbox zero-item lookup",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hookmetry-sandbox-zero-items",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "94fa48b7-8393-49b9-9fbc-6e8c575b8fc9",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "7b8ccfa0-1e7b-4a51-a557-4368961b6fa4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://api.hookmetry.com/api/n8n-start/' + encodeURIComponent($json.headers['x-hookmetry-trace-id']) + '/started' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $json.headers['x-hookmetry-start-token'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ workflowId: String($workflow.id), executionId: String($execution.id) }) }}",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "id": "313fab61-ba04-42ca-a95b-af224eae536f",
+      "name": "Report execution start",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT order_id\nFROM (VALUES (101)) AS sandbox_orders(order_id)\nWHERE order_id = $1::integer",
+        "options": {
+          "queryReplacement": "={{ [ $('Webhook').first().json.body.orderId ] }}"
+        }
+      },
+      "id": "d9112685-6f25-473a-89fc-6b225959e099",
+      "name": "Find sandbox order",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        480,
+        0
+      ],
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO public.hookmetry_n8n_orders (hookmetry_trace_id, order_id)\nVALUES ($1::uuid, $2::integer)\nON CONFLICT (hookmetry_trace_id) DO NOTHING",
+        "options": {
+          "queryReplacement": "={{ [ $('Webhook').first().json.headers['x-hookmetry-trace-id'], $json.order_id ] }}"
+        }
+      },
+      "id": "6698f98a-4f12-41c2-a1ba-73746d40f699",
+      "name": "Write sandbox record",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Report execution start",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report execution start": {
+      "main": [
+        [
+          {
+            "node": "Find sandbox order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find sandbox order": {
+      "main": [
+        [
+          {
+            "node": "Write sandbox record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  }
+}
