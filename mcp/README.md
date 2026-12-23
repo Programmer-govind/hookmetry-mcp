@@ -7,7 +7,7 @@ Capture a test webhook without an account. Diagnose n8n workflow failures and tr
 Use the [editor setup guide](https://hookmetry.com/docs/mcp) for VS Code, Cursor, and Claude. The stdio launcher requires Node.js 22.18 or newer.
 
 ```sh
-npx --yes https://github.com/Programmer-govind/hookmetry-mcp/releases/download/v0.1.5/hookmetry-mcp-0.1.5.tgz
+npx --yes @hookmetry/mcp@0.1.6 --demo
 ```
 
 Open GitHub Copilot Chat in Agent mode and ask **Use Hookmetry's diagnose_failure tool with ID demo-standard-webhooks. Which check failed? Include the source link.** Look for a Hookmetry tool call and a failed **Signature Comparison** check. This uses a labeled synthetic fixture. The marketplace launcher starts without a Hookmetry account or token. Try `demo-n8n` to inspect an example of a missing execution ID.
@@ -34,7 +34,7 @@ The launcher runs on your machine over stdio. The synthetic demo runs locally af
 
 ## Verify the download
 
-Review the [release source](https://github.com/Programmer-govind/hookmetry-mcp/tree/v0.1.5) and compare the release tarball against its [SHA-256 checksum](https://github.com/Programmer-govind/hookmetry-mcp/releases/download/v0.1.5/hookmetry-mcp-0.1.5.tgz.sha256). The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Programmer-govind%2Fhookmetry/versions/0.1.4) links to the Claude Desktop bundle and its checksum.
+The [npm package](https://www.npmjs.com/package/@hookmetry/mcp/v/0.1.6) and [Claude Desktop extension](https://github.com/Programmer-govind/hookmetry-mcp/releases/download/v0.1.6/hookmetry.mcpb) use the same launcher. Review the [release source](https://github.com/Programmer-govind/hookmetry-mcp/tree/v0.1.6) and [download checksums](https://github.com/Programmer-govind/hookmetry-mcp/releases/tag/v0.1.6). The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Programmer-govind%2Fhookmetry/versions/0.1.6) includes the desktop bundle's SHA-256 digest.
 
 [Hookmetry support](https://hookmetry.com/docs/support) · [Report a launcher issue](https://github.com/Programmer-govind/hookmetry-mcp/issues)
 

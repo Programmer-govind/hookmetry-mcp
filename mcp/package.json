@@ -1,13 +1,14 @@
 {
   "name": "@hookmetry/mcp",
-  "version": "0.1.5",
-  "description": "Debug n8n workflow failures and try signed Standard Webhooks v1 fixtures from your editor.",
+  "version": "0.1.6",
+  "description": "Capture test webhooks, diagnose n8n and signature failures, and export local regression tests from your editor.",
   "type": "module",
   "bin": {
     "hookmetry-mcp": "./server.mjs"
   },
   "files": [
     "server.mjs",
+    "diagnostics.mjs",
     "examples.mjs",
     "generated/",
     "README.md",
@@ -23,7 +24,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "zod": "3.25.76"
+    "zod": "4.6.7"
   },
   "keywords": [
     "mcp",

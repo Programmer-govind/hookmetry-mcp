@@ -9,6 +9,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import pkg from '../package.json' with { type: 'json' };
+import manifest from '../../manifest.json' with { type: 'json' };
 
 const entry = fileURLToPath(new URL('../server.mjs', import.meta.url));
 
@@ -16,8 +18,10 @@ test('MCP connects over stdio and returns real resource links for clearly synthe
   const client = new Client({ name: 'hookmetry-test', version: '1.0.0' });
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [entry], env: { HOOKMETRY_MCP_TOKEN: '' } }));
   try {
+    assert.equal(client.getServerVersion().version, pkg.version);
     assert.match(client.getInstructions(), /Cite the returned Hookmetry source link/);
     const tools = await client.listTools();
+    assert.deepEqual(tools.tools.map(tool => tool.name), manifest.tools.map(tool => tool.name));
     assert.deepEqual(tools.tools.map(tool => tool.name), [
       'list_failures', 'diagnose_failure', 'export_regression_test',
       'create_test_endpoint', 'list_recent_test_requests',

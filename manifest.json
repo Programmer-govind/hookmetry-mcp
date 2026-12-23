@@ -2,8 +2,8 @@
   "manifest_version": "0.3",
   "name": "hookmetry",
   "display_name": "Hookmetry",
-  "version": "0.1.4",
-  "description": "Capture test webhooks without signup and diagnose recorded n8n, Razorpay, and Stripe failures.",
+  "version": "0.1.6",
+  "description": "Capture test webhooks, diagnose n8n and signature failures, and export local regression tests.",
   "author": {
     "name": "Hookmetry",
     "url": "https://hookmetry.com"
@@ -16,11 +16,11 @@
   },
   "server": {
     "type": "node",
-    "entry_point": "server/start.mjs",
+    "entry_point": "server/server.mjs",
     "mcp_config": {
       "command": "node",
       "args": [
-        "${__dirname}/server/start.mjs"
+        "${__dirname}/server/server.mjs"
       ],
       "env": {
         "HOOKMETRY_MCP_TOKEN": "${user_config.endpoint_token}"
@@ -61,7 +61,7 @@
   ],
   "compatibility": {
     "runtimes": {
-      "node": ">=20.0.0"
+      "node": ">=22.18.0"
     }
   },
   "license": "MIT"

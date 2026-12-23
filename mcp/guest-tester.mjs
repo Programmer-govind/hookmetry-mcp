@@ -63,7 +63,7 @@ export function createTemporaryTester({ fetchRequest = fetch, now = Date.now } =
       expiresAt: active.expiresAt,
       maxRequests: active.maxRequests,
       source,
-      instructions: 'Send a test webhook to this URL, then ask Hookmetry to list recent test requests. Keep the URL private.',
+      instructions: 'Anyone with this private URL can send test events until it expires. Keep it out of source control and public posts. Send a sandbox webhook, then ask Hookmetry to list recent test requests.',
     };
   }
 

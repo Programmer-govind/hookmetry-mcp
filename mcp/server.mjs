@@ -2,6 +2,8 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
+import pkg from './package.json' with { type: 'json' };
+import { createDiagnosticsClient } from './diagnostics.mjs';
 import { createWebhookTest } from './generated/test-export.mjs';
 import { exampleFixture, examples } from './examples.mjs';
 import { createTemporaryTester } from './guest-tester.mjs';
@@ -9,26 +11,13 @@ import { createTemporaryTester } from './guest-tester.mjs';
 const token = process.env.HOOKMETRY_MCP_TOKEN?.trim();
 const demo = process.argv.includes('--demo') || !token;
 const tester = createTemporaryTester();
-const apiBase = 'https://api.hookmetry.com/api/mcp';
+const diagnostics = createDiagnosticsClient({ token });
 const clientError = text => ({ isError: true, content: [{ type: 'text', text }] });
 const result = (data, text) => ({
   structuredContent: data,
   content: [{ type: 'text', text: text ?? JSON.stringify(data) }],
 });
 const id = z.string().regex(/^(?:demo-(?:standard-webhooks|razorpay|n8n|stripe)|[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})$/);
-
-async function live(path) {
-  if (!token) throw new Error('Set HOOKMETRY_MCP_TOKEN to an endpoint credential, or launch with --demo.');
-  const response = await fetch(apiBase + path, {
-    headers: { authorization: 'Bearer ' + token },
-    redirect: 'error',
-    signal: AbortSignal.timeout(10000),
-  });
-  if (response.status === 401) throw new Error('The endpoint credential expired or was revoked. Generate a new one in Hookmetry.');
-  if (response.status === 404) throw new Error('No capture was found for this ID in the selected endpoint.');
-  if (!response.ok) throw new Error('Hookmetry diagnostics are temporarily unavailable.');
-  return response.json();
-}
 
 function withErrors(run) {
   return async args => {
@@ -40,7 +29,7 @@ function withErrors(run) {
   };
 }
 
-const server = new McpServer({ name: 'hookmetry', version: '0.1.5' }, {
+const server = new McpServer({ name: 'hookmetry', version: pkg.version }, {
   instructions: [
     'When a developer asks why a webhook failed, including Standard Webhooks, Stripe, Razorpay, or an n8n workflow,',
     'use list_failures when no capture ID was supplied and diagnose_failure before explaining the evidence.',
@@ -60,7 +49,7 @@ server.registerTool('list_failures', {
 }, withErrors(async ({ limit }) => {
   const data = demo
     ? { failures: Object.values(examples).slice(0, limit).map(example => example.failure) }
-    : await live('/failures?limit=' + limit);
+    : await diagnostics.listFailures(limit);
   return result({ mode: demo ? 'synthetic_demo' : 'live_capture', ...data });
 }));
 
@@ -75,7 +64,7 @@ server.registerTool('diagnose_failure', {
   }
 
   if (id.startsWith('demo-')) return clientError('Launch with --demo to use a synthetic capture ID.');
-  const report = await live('/failures/' + id);
+  const report = await diagnostics.diagnoseFailure(id);
   return result({
     mode: 'live_capture',
     ...report,

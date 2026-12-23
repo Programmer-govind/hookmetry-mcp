@@ -48,6 +48,7 @@ test('temporary capture opens on demand, reuses the session, and only reports re
   assert.equal(first.endpointUrl, origin + '/w/test/' + token);
   assert.equal(first.expiresAt, expiresAt);
   assert.equal(first.maxRequests, 5);
+  assert.match(first.instructions, /Anyone with this private URL/);
   assert.equal(Object.hasOwn(first, 'sessionId'), false);
 
   const history = await tester.listRequests();
