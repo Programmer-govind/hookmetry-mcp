@@ -1,0 +1,51 @@
+name: Publish MCP Registry release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing Hookmetry release tag (for example v0.1.6)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Check release tag
+        run: '[[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: Verify the tagged package and public desktop bundle
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          bundle="https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/hookmetry.mcpb"
+          jq -es --arg version "$version" 'all(.[]; .version == $version)' manifest.json mcp/package.json
+          jq -e --arg version "$version" --arg bundle "$bundle" '
+            .version == $version and .name == "io.github.Programmer-govind/hookmetry" and
+            any(.packages[]; .registryType == "npm" and .identifier == "@hookmetry/mcp" and .version == $version) and
+            any(.packages[]; .registryType == "mcpb" and .identifier == $bundle)
+          ' server.json
+          curl -fsSL --retry 3 "$bundle" -o hookmetry.mcpb
+          jq -r '.packages[] | select(.registryType == "mcpb") | .fileSha256 + "  hookmetry.mcpb"' server.json | sha256sum -c -
+      - name: Install the official registry publisher
+        run: |
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo '19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821  publisher.tar.gz' | sha256sum -c -
+          tar -xzf publisher.tar.gz mcp-publisher
+      - run: ./mcp-publisher validate server.json
+      - run: ./mcp-publisher wait-for-npm
+        timeout-minutes: 5
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish --skip-existing
